@@ -39,9 +39,33 @@ export default defineConfig(({ mode }) => {
         rollupOptions: {
           output: {
             manualChunks: (id) => {
-              if (id.includes('node_modules/react')) return 'react-vendor';
-              if (id.includes('node_modules/ethers')) return 'web3';
-            }
+              // Split vendor bundles to enable better caching
+              if (id.includes('node_modules/react') || id.includes('node_modules/@react')) {
+                return 'react-vendor';
+              }
+              if (id.includes('node_modules/ethers')) {
+                return 'web3';
+              }
+              if (id.includes('node_modules/firebase')) {
+                return 'firebase';
+              }
+              if (id.includes('node_modules/@mui')) {
+                return 'mui';
+              }
+              // Keep other node_modules in a separate vendor chunk
+              if (id.includes('node_modules/')) {
+                return 'vendor';
+              }
+            },
+            // Configure chunk file naming for cache busting
+            chunkFileNames: (chunkInfo) => {
+              const facadeModuleId = chunkInfo.facadeModuleId
+                ? chunkInfo.facadeModuleId.split('/').pop().split('.')[0]
+                : 'chunk';
+              return `chunks/[name]-[hash].js`;
+            },
+            entryFileNames: 'assets/[name]-[hash].js',
+            assetFileNames: 'assets/[name]-[hash][extname]'
           }
         }
       },
