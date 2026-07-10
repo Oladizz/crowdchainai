@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
+import ErrorBoundary from './components/ErrorBoundary';
 
 import ExplorePage from './pages/ExplorePage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
@@ -107,35 +108,37 @@ const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
 const App: React.FC = () => {
     return (
-        <AppProvider>
-            <HashRouter>
-                            <Header />
-                            <Routes>
-                                <Route path="/" element={<LandingRedirect />} />
-                                <Route path="/*" element={
-                                    <MainLayout>
-                                        <Routes>
-                                            <Route path="/home" element={<ExplorePage />} />
-                                            <Route path="/explore" element={<ExplorePage />} />
-                                            <Route path="/project/:id" element={<ProjectDetailPage />} />
-                                            <Route path="/dao" element={<DaoPage />} />
-                                            <Route path="/dashboard" element={<DashboardPage />} />
-                                            <Route path="/create" element={<CreateProjectPage />} />
-                                            <Route path="/about" element={<AboutPage />} />
-                                            <Route path="/contact" element={<ContactPage />} />
-                                            <Route path="/waitlist" element={<WaitlistPage />} />
-                                            <Route path="/report-bug" element={<BugReportPage />} />
-                                            <Route path="/admin" element={<AdminRoute><AdminPage /></AdminRoute>} />
-                                            {/* <Route path="/ai-tools" element={<AiToolsPage />} /> */}
-                                            <Route path="/profile/:walletAddress" element={<PublicProfilePage />} />
-                                        </Routes>
-                                    </MainLayout>
-                                } />
-                            </Routes>
-            <GetStartedModal />
-            <LoginModal />
-            </HashRouter>
-        </AppProvider>
+        <ErrorBoundary>
+            <AppProvider>
+                <HashRouter>
+                                    <Header />
+                                    <Routes>
+                                        <Route path="/" element={<LandingRedirect />} />
+                                        <Route path="/*" element={
+                                            <MainLayout>
+                                                <Routes>
+                                                    <Route path="/home" element={<ExplorePage />} />
+                                                    <Route path="/explore" element={<ExplorePage />} />
+                                                    <Route path="/project/:id" element={<ProjectDetailPage />} />
+                                                    <Route path="/dao" element={<DaoPage />} />
+                                                    <Route path="/dashboard" element={<DashboardPage />} />
+                                                    <Route path="/create" element={<CreateProjectPage />} />
+                                                    <Route path="/about" element={<AboutPage />} />
+                                                    <Route path="/contact" element={<ContactPage />} />
+                                                    <Route path="/waitlist" element={<WaitlistPage />} />
+                                                    <Route path="/report-bug" element={<BugReportPage />} />
+                                                    <Route path="/admin" element={<AdminRoute><AdminPage /></AdminRoute>} />
+                                                    {/* <Route path="/ai-tools" element={<AiToolsPage />} /> */}
+                                                    <Route path="/profile/:walletAddress" element={<PublicProfilePage />} />
+                                                </Routes>
+                                            </MainLayout>
+                                        } />
+                                    </Routes>
+                    <GetStartedModal />
+                    <LoginModal />
+                </HashRouter>
+            </AppProvider>
+        </ErrorBoundary>
     );
 };
 
