@@ -6,6 +6,7 @@ import { GoogleGenAI, Type } from '@google/genai';
 import { ProjectCategory } from '../context/types';
 import Button from '../components/Button';
 import Spinner from '../components/Spinner';
+import ImageUpload from '../components/ImageUpload';
 import { useAppContext } from '../context/AppContext';
 
 interface GeneratedMilestone {
@@ -121,21 +122,13 @@ const CreateProjectPage: React.FC = () => {
             setError("You must be logged in to submit a project.");
             return;
         }
-        // Basic validation for manual data
-        if (mode === 'manual') {
-            if (!data.name || !data.description || !data.image || !data.durationDays || data.durationDays <= 0 || data.milestones.some(m => !m.title || m.fundsRequired <= 0)) {
-                setError("Please fill all required fields, including the project image and a valid duration. Milestones must have a title and require more than $0 in funding.");
-                return;
-            }
+        // Basic validation
+        if (!data.name || !data.description || !data.image || !data.durationDays || data.durationDays <= 0 || data.milestones.some(m => !m.title || m.fundsRequired <= 0)) {
+            setError("Please fill all required fields, including the project image and a valid duration. Milestones must have a title and require more than $0 in funding.");
+            return;
         }
         createProject(data);
         setSubmitted(true);
-    };
-    
-    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        if (e.target.files && e.target.files[0]) {
-            setManualData(prev => ({ ...prev, image: e.target.files[0] }));
-        }
     };
 
     const handleManualChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -247,8 +240,13 @@ const CreateProjectPage: React.FC = () => {
                             <input type="text" name="name" id="name" value={manualData.name} onChange={handleManualChange} className="w-full bg-brand-bg border border-brand-surface focus:border-brand-blue focus:ring-brand-blue rounded-md p-2 text-white" required />
                          </div>
                          <div>
-                            <label htmlFor="image" className="block text-sm font-medium text-brand-muted mb-1">Project Image</label>
-                            <input type="file" name="image" id="image" onChange={handleFileChange} className="w-full bg-brand-bg border border-brand-surface focus:border-brand-blue focus:ring-brand-blue rounded-md p-2 text-white" required />
+                            <ImageUpload
+                              onUploadComplete={(imageUrl) => setManualData(prev => ({ ...prev, image: imageUrl }))}
+                              onError={(error) => setError(error)}
+                              label="Project Image"
+                              required={true}
+                              showPreview={true}
+                            />
                          </div>
                          <div>
                             <label htmlFor="description" className="block text-sm font-medium text-brand-muted mb-1">Description</label>
@@ -337,7 +335,13 @@ const CreateProjectPage: React.FC = () => {
                     </div>
                     <div className="bg-brand-surface/60 backdrop-blur-lg border border-white/10 p-4 sm:p-6 rounded-xl space-y-4">
                         <h3 className="text-lg font-semibold text-white">Upload Project Image</h3>
-                        <input type="file" name="image" id="ai-image" onChange={(e) => setAiImageFile(e.target.files ? e.target.files[0] : null)} className="w-full bg-brand-bg border border-brand-surface focus:border-brand-blue focus:ring-brand-blue rounded-md p-2 text-white" required />
+                        <ImageUpload
+                          onUploadComplete={(imageUrl) => setAiImageFile(imageUrl as any)}
+                          onError={(error) => setError(error)}
+                          label="Project Image"
+                          required={true}
+                          showPreview={true}
+                        />
                     </div>
                     <div className="flex justify-end space-x-4">
                         <Button variant="secondary" onClick={handleGenerate} disabled={isLoading}>
