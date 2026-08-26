@@ -174,17 +174,6 @@ const LandingPage: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
-            <div className="p-4 rounded-xl border border-transparent dark:border-white/10">
-                <h3 className="font-bold text-white">Milestone Payouts</h3>
-                <p className="text-sm text-brand-muted mt-1">Funds are released on milestone completion, ensuring accountability.</p>
-            </div>
-            <div className="p-4 rounded-xl border border-transparent dark:border-white/10">
-                <h3 className="font-bold text-white">Fully Transparent</h3>
-                <p className="text-sm text-brand-muted mt-1">All funding and voting activities are recorded on-chain.</p>
-            </div>
-        </div>
-      </section>
 
       {/* Stats Section */}
       <section className="animate-slide-in-bottom" style={{ animationDelay: '0.2s' }}>
