@@ -1,33 +1,37 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
+import ErrorBoundary from './components/ErrorBoundary';
+import RouteLoader from './components/RouteLoader';
 
-import ExplorePage from './pages/ExplorePage';
-import ProjectDetailPage from './pages/ProjectDetailPage';
-import DaoPage from './pages/DaoPage';
+// Lazy-load pages for route-based code splitting
+const ExplorePage = lazy(() => import('./pages/ExplorePage'));
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
+const DaoPage = lazy(() => import('./pages/DaoPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const CreateProjectPage = lazy(() => import('./pages/CreateProjectPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const WaitlistPage = lazy(() => import('./pages/WaitlistPage'));
+const PublicProfilePage = lazy(() => import('./pages/PublicProfilePage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
+const BugReportPage = lazy(() => import('./pages/BugReportPage'));
+const LandingPage = lazy(() => import('./pages/LandingPage'));
+
+// Eager-load critical components (header, layout)
 import Header from './components/Header';
 import BottomNavBar from './components/BottomNavBar';
-import DashboardPage from './pages/DashboardPage';
-import CreateProjectPage from './pages/CreateProjectPage';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
-import WaitlistPage from './pages/WaitlistPage';
-// import AiToolsPage from './pages/AiToolsPage'; // NOTE: File not provided, commented out.
 import UserGuide from './components/UserGuide';
 import GuideButton from './components/GuideButton';
 import { guideConfig } from './guideConfig';
 import Sidebar from './components/Sidebar';
 import ToastContainer from './components/ToastContainer';
 import Footer from './components/Footer';
-import LandingPage from './pages/LandingPage';
-import PublicProfilePage from './pages/PublicProfilePage';
-import AdminPage from './pages/AdminPage';
 import AdminRoute from './components/AdminRoute';
 import LoginModal from './components/LoginModal';
 import GetStartedModal from './components/GetStartedModal';
 import AiChatbot from './components/AiChatbot';
 import LandingRedirect from './components/LandingRedirect';
-import BugReportPage from './pages/BugReportPage';
 
 const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const location = useLocation();
@@ -107,35 +111,36 @@ const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
 const App: React.FC = () => {
     return (
-        <AppProvider>
-            <HashRouter>
-                            <Header />
-                            <Routes>
-                                <Route path="/" element={<LandingRedirect />} />
-                                <Route path="/*" element={
-                                    <MainLayout>
-                                        <Routes>
-                                            <Route path="/home" element={<ExplorePage />} />
-                                            <Route path="/explore" element={<ExplorePage />} />
-                                            <Route path="/project/:id" element={<ProjectDetailPage />} />
-                                            <Route path="/dao" element={<DaoPage />} />
-                                            <Route path="/dashboard" element={<DashboardPage />} />
-                                            <Route path="/create" element={<CreateProjectPage />} />
-                                            <Route path="/about" element={<AboutPage />} />
-                                            <Route path="/contact" element={<ContactPage />} />
-                                            <Route path="/waitlist" element={<WaitlistPage />} />
-                                            <Route path="/report-bug" element={<BugReportPage />} />
-                                            <Route path="/admin" element={<AdminRoute><AdminPage /></AdminRoute>} />
-                                            {/* <Route path="/ai-tools" element={<AiToolsPage />} /> */}
-                                            <Route path="/profile/:walletAddress" element={<PublicProfilePage />} />
-                                        </Routes>
-                                    </MainLayout>
-                                } />
-                            </Routes>
-            <GetStartedModal />
-            <LoginModal />
-            </HashRouter>
-        </AppProvider>
+        <ErrorBoundary>
+            <AppProvider>
+                <HashRouter>
+                                    <Header />
+                                    <Routes>
+                                        <Route path="/" element={<LandingRedirect />} />
+                                        <Route path="/*" element={
+                                            <MainLayout>
+                                                <Routes>
+                                                    <Route path="/home" element={<Suspense fallback={<RouteLoader />}><ExplorePage /></Suspense>} />
+                                                    <Route path="/explore" element={<Suspense fallback={<RouteLoader />}><ExplorePage /></Suspense>} />
+                                                    <Route path="/project/:id" element={<Suspense fallback={<RouteLoader />}><ProjectDetailPage /></Suspense>} />
+                                                    <Route path="/dao" element={<Suspense fallback={<RouteLoader />}><DaoPage /></Suspense>} />
+                                                    <Route path="/dashboard" element={<Suspense fallback={<RouteLoader />}><DashboardPage /></Suspense>} />
+                                                    <Route path="/create" element={<Suspense fallback={<RouteLoader />}><CreateProjectPage /></Suspense>} />
+                                                    <Route path="/about" element={<Suspense fallback={<RouteLoader />}><AboutPage /></Suspense>} />
+                                                    <Route path="/contact" element={<Suspense fallback={<RouteLoader />}><ContactPage /></Suspense>} />
+                                                    <Route path="/waitlist" element={<Suspense fallback={<RouteLoader />}><WaitlistPage /></Suspense>} />
+                                                    <Route path="/report-bug" element={<Suspense fallback={<RouteLoader />}><BugReportPage /></Suspense>} />
+                                                    <Route path="/admin" element={<AdminRoute><Suspense fallback={<RouteLoader />}><AdminPage /></Suspense></AdminRoute>} />
+                                                    <Route path="/profile/:walletAddress" element={<Suspense fallback={<RouteLoader />}><PublicProfilePage /></Suspense>} />
+                                                </Routes>
+                                            </MainLayout>
+                                        } />
+                                    </Routes>
+                    <GetStartedModal />
+                    <LoginModal />
+                </HashRouter>
+            </AppProvider>
+        </ErrorBoundary>
     );
 };
 
