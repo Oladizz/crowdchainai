@@ -174,6 +174,7 @@ const LandingPage: React.FC = () => {
             </div>
           </div>
         </div>
+      </section>
 
       {/* Stats Section */}
       <section className="animate-slide-in-bottom" style={{ animationDelay: '0.2s' }}>
