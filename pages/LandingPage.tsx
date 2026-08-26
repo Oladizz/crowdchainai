@@ -97,25 +97,84 @@ const LandingPage: React.FC = () => {
   return (
     <div className="space-y-16 sm:space-y-24 animate-fade-in px-4 sm:px-6 lg:px-8">
       {/* Hero Section */}
-      <section className="text-center pt-12 pb-8" data-guide="welcome">
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white animate-text-focus-in">
-          The Future of Funding, <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-purple">
-            Decentralized.
-          </span>
-        </h1>
-        <p className="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-brand-muted animate-fade-in" style={{ animationDelay: '0.5s' }}>
-          CrowdChain empowers creators and communities by connecting innovative ideas with blockchain-powered funding and DAO governance.
-        </p>
-        <div className="mt-10 flex flex-row justify-center items-center space-x-4 animate-fade-in" style={{ animationDelay: '1s' }}>
-          <Button variant="primary" className="w-auto text-sm px-6 py-2" onClick={openGetStartedModal}>Get Started</Button>
-          <Link to="/waitlist"><Button variant="secondary" className="w-auto text-sm px-6 py-2 glowing-button">Join Waitlist</Button></Link>
-        </div>
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-4xl mx-auto text-left animate-fade-in" style={{ animationDelay: '1.2s' }}>
-            <div className="p-4 rounded-xl border border-transparent dark:border-white/10">
-                <h3 className="font-bold text-white">DAO Governed</h3>
-                <p className="text-sm text-brand-muted mt-1">Projects are approved by the community, for the community.</p>
+      <section className="pt-16 pb-8" data-guide="welcome">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div className="text-left">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+                The Future of Funding,
+                <br />
+                <span className="text-brand-blue-light">Decentralized.</span>
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg text-brand-muted">
+                CrowdChain empowers creators and enterprises by connecting innovative ideas with blockchain-powered funding and DAO governance. Built for scale, transparency, and institutional trust.
+              </p>
+
+              <div className="mt-8 flex flex-row items-center space-x-4">
+                <Button variant="primary" className="w-auto text-sm px-6 py-3" onClick={openGetStartedModal}>Get Started</Button>
+                <Link to="/waitlist"><Button variant="secondary" className="w-auto text-sm px-6 py-3">Join Waitlist</Button></Link>
+              </div>
+
+              <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl">
+                <div className="p-4 rounded-xl bg-white/3 dark:bg-white/5 border border-white/6">
+                    <h3 className="font-semibold text-white">DAO Governed</h3>
+                    <p className="text-sm text-brand-muted mt-1">Projects are approved by the community, for the community.</p>
+                </div>
+                <div className="p-4 rounded-xl bg-white/3 dark:bg-white/5 border border-white/6">
+                    <h3 className="font-semibold text-white">Milestone Payouts</h3>
+                    <p className="text-sm text-brand-muted mt-1">Funds are released on milestone completion, ensuring accountability.</p>
+                </div>
+                <div className="p-4 rounded-xl bg-white/3 dark:bg-white/5 border border-white/6">
+                    <h3 className="font-semibold text-white">Fully Transparent</h3>
+                    <p className="text-sm text-brand-muted mt-1">All funding and voting activities are recorded on-chain.</p>
+                </div>
+              </div>
             </div>
+
+            <div className="flex justify-center lg:justify-end">
+              {/* Isometric illustration for enterprise polish */}
+              <div className="w-full max-w-md">
+                <svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-auto">
+                  <defs>
+                    <linearGradient id="shadow" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stopColor="#000" stopOpacity="0.12" />
+                      <stop offset="100%" stopColor="#000" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+
+                  <g transform="translate(150,120)">
+                    <polygon points="0,120 200,40 400,120 200,200" fill="#0f172a" opacity="0.08" />
+                    <polygon points="0,120 200,40 200,200 0,280" fill="#0f172a" opacity="0.06" />
+
+                    <g transform="translate(20,10)">
+                      <polygon points="0,120 80,40 160,120 80,200" fill="#0f172a" opacity="0.12" />
+                      <rect x="40" y="40" width="80" height="120" fill="#7c3aed" />
+                    </g>
+
+                    <g transform="translate(140,0)">
+                      <polygon points="0,120 120,40 240,120 120,200" fill="#0f172a" opacity="0.12" />
+                      <rect x="40" y="40" width="160" height="120" fill="#06b6d4" rx="8" />
+                    </g>
+
+                    <g transform="translate(340,20)">
+                      <polygon points="0,100 60,20 120,100 60,180" fill="#0f172a" opacity="0.12" />
+                      <rect x="20" y="20" width="80" height="100" fill="#0ea5a4" rx="6" />
+                    </g>
+
+                    <g>
+                      <circle cx="100" cy="-10" r="8" fill="#f59e0b" />
+                      <circle cx="260" cy="-20" r="6" fill="#ef4444" />
+                      <circle cx="320" cy="20" r="5" fill="#34d399" />
+                    </g>
+
+                    <ellipse cx="200" cy="230" rx="180" ry="30" fill="url(#shadow)" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
             <div className="p-4 rounded-xl border border-transparent dark:border-white/10">
                 <h3 className="font-bold text-white">Milestone Payouts</h3>
                 <p className="text-sm text-brand-muted mt-1">Funds are released on milestone completion, ensuring accountability.</p>
